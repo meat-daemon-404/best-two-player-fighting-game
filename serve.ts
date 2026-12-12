@@ -3,7 +3,7 @@
 // game and capture screenshots. Run:  node serve.ts   (or PORT=8091 node serve.ts)
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, extname, resolve } from "node:path";
+import { dirname, join, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "app");
@@ -16,7 +16,7 @@ const server = createServer((req, res) => {
   const raw = (req.url ?? "/").split("?")[0];
   const path = raw === "/" ? "/index.html" : raw;
   const file = resolve(join(root, path));
-  if (!file.startsWith(root + "/") || !existsSync(file) || !statSync(file).isFile()) {
+  if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404); res.end("not found"); return;
   }
   res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
